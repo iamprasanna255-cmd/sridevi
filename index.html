@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7dce4">
+  <title>பூவுக்காக</title>
+
+  <style>
+    @font-face {
+      font-family: "ATM 644";
+      src: url("upload/ATM 644.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "ATM 181";
+      src: url("upload/ATM 181_Bold.ttf") format("truetype");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "ATM 179";
+      src: url("upload/ATM 179_BoldItalic.ttf") format("truetype");
+      font-weight: 700;
+      font-style: italic;
+      font-display: swap;
+    }
+
+    :root {
+      --pink: #f7dce4;
+      --rose: #ad5e75;
+      --deep-rose: #713e50;
+      --paper: #fffaf7;
+      --gold: #d9b878;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+    }
+
+    body {
+      overflow: hidden;
+      background: var(--pink);
+      font-family: "ATM 644", "ATM 181", "ATM 179";
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .scene {
+      position: fixed;
+      inset: 0;
+      display: none;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--pink);
+    }
+
+    .scene.active {
+      display: grid;
+      place-items: center;
+    }
+
+    /* தொடக்கத்தில் pink background-ல் cat.png மட்டும் */
+    #intro {
+      background: #f7dce4;
+    }
+
+    .cat-tap {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: min(82vw, 360px);
+      height: min(74dvh, 570px);
+      padding: 0;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      opacity: 0;
+      transform: translate(-50%, -50%);
+      animation: catFadeIn 1.25s .25s ease-out forwards;
+      touch-action: manipulation;
+      cursor: pointer;
+    }
+
+    .cat-tap img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 18px 24px rgba(124, 64, 83, .18));
+      transform-origin: 50% 58%;
+      animation: gentleGimbal 4.2s 1.6s ease-in-out infinite;
+    }
+
+    @keyframes catFadeIn {
+      from {
+        opacity: 0;
+        transform: translate(-50%, -47%) scale(.96);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+      }
+    }
+
+    @keyframes gentleGimbal {
+      0%, 100% { transform: translateY(0) rotate(0); }
+      25% { transform: translateY(-4px) rotate(1.2deg); }
+      50% { transform: translateY(1px) rotate(0); }
+      75% { transform: translateY(-3px) rotate(-1.2deg); }
+    }
+
+    .cat-tap.zooming {
+      animation: catZoom .68s cubic-bezier(.2, .75, .25, 1) forwards;
+    }
+
+    @keyframes catZoom {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+      }
+      65% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(2.1);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(3.7);
+      }
+    }
+
+    /* முழுத் திரை video; video sound mute */
+    #videoScene {
+      background: #130f12;
+    }
+
+    #birthdayVideo {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #130f12;
+    }
+
+    /* Video முடிந்ததும் வரும் கடிதப் பக்கம் */
+    #letterScene {
+      padding: 24px;
+      background:
+        radial-gradient(ellipse at 50% 88%, rgba(255,255,255,.44), transparent 54%),
+        #f7dce4;
+    }
+
+    .letter-invite {
+      width: min(88vw, 390px);
+      text-align: center;
+      opacity: 0;
+      transform: translateY(18px);
+    }
+
+    #letterScene.active .letter-invite {
+      animation: inviteIn .9s .12s ease forwards;
+    }
+
+    @keyframes inviteIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .invite-title {
+      margin: 0 0 28px;
+      color: var(--deep-rose);
+      font: 700 clamp(27px, 7vw, 39px)/1.7 "ATM 181", "ATM 644", "ATM 179";
+    }
+
+    .envelope-button {
+      position: relative;
+      display: block;
+      width: min(76vw, 330px);
+      height: 205px;
+      margin: 0 auto 26px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      perspective: 800px;
+      cursor: pointer;
+      filter: drop-shadow(0 18px 18px rgba(113, 62, 80, .15));
+    }
+
+    .envelope {
+      position: absolute;
+      inset: 28px 0 0;
+      overflow: hidden;
+      border: 1px solid #d9aab4;
+      border-radius: 8px 8px 16px 16px;
+      background: #f0bfc9;
+    }
+
+    .envelope::before,
+    .envelope::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      width: 0;
+      height: 0;
+      border-style: solid;
+    }
+
+    .envelope::before {
+      left: 0;
+      border-width: 0 0 145px 165px;
+      border-color: transparent transparent #e8aebb transparent;
+    }
+
+    .envelope::after {
+      right: 0;
+      border-width: 145px 0 0 165px;
+      border-color: transparent transparent transparent #e5a7b5;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      z-index: 3;
+      top: 28px;
+      left: 0;
+      width: 100%;
+      height: 0;
+      border-left: min(38vw, 165px) solid transparent;
+      border-right: min(38vw, 165px) solid transparent;
+      border-top: 105px solid #d995a5;
+      transform-origin: top center;
+      transition: transform .65s ease;
+    }
+
+    .envelope-paper {
+      position: absolute;
+      z-index: 2;
+      top: 56px;
+      left: 9%;
+      right: 9%;
+      min-height: 120px;
+      padding: 25px 13px 12px;
+      border: 1px solid #eed9d1;
+      border-radius: 5px;
+      color: var(--deep-rose);
+      background: var(--paper);
+      font: italic 700 17px/1.9 "ATM 179", "ATM 644", "ATM 181";
+      transition: transform .7s .12s ease;
+    }
+
+    .seal {
+      position: absolute;
+      z-index: 4;
+      top: 96px;
+      left: 50%;
+      width: 35px;
+      height: 35px;
+      border: 2px solid #fff0e7;
+      border-radius: 50%;
+      background: var(--rose);
+      transform: translateX(-50%);
+      transition: opacity .25s, transform .4s;
+    }
+
+    .seal::after {
+      content: "பூ";
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: white;
+      font: 700 13px "ATM 181", "ATM 644", "ATM 179";
+    }
+
+    .envelope-button.open .envelope-flap {
+      transform: rotateX(180deg);
+    }
+
+    .envelope-button.open .envelope-paper {
+      transform: translateY(-72px);
+    }
+
+    .envelope-button.open .seal {
+      opacity: 0;
+      transform: translate(-50%, 10px) scale(.7);
+    }
+
+    .open-label {
+      display: inline-block;
+      padding: 12px 23px;
+      border: 1px solid var(--rose);
+      border-radius: 40px;
+      color: white;
+      background: var(--rose);
+      box-shadow: 0 9px 24px rgba(141, 73, 82, .16);
+      font: 700 17px "ATM 181", "ATM 644", "ATM 179";
+      transition: transform .2s, background .2s;
+    }
+
+    .envelope-button:hover + .open-label {
+      transform: translateY(-2px);
+      background: var(--deep-rose);
+    }
+
+    .letter-message {
+      display: none;
+      max-width: 330px;
+      margin: 24px auto 0;
+      color: var(--deep-rose);
+      font: italic 700 18px/2 "ATM 179", "ATM 644", "ATM 181";
+      animation: inviteIn .6s ease both;
+    }
+
+    .letter-message.show {
+      display: block;
+    }
+
+    /* மெதுவாக விழும் பூக்கள் */
+    .falling-flower {
+      position: fixed;
+      z-index: 20;
+      top: -30px;
+      width: 22px;
+      height: 22px;
+      pointer-events: none;
+      animation: flowerFall linear forwards;
+    }
+
+    .falling-flower svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    @keyframes flowerFall {
+      to {
+        transform: translate3d(30px, 110dvh, 0) rotate(420deg);
+        opacity: .08;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <!-- முதல் காட்சி: pink திரை, cat.png மட்டும் -->
+    <section class="scene active" id="intro">
+      <button class="cat-tap" id="catTap" aria-label="பூனைப் படத்தைத் தொட்டு ஆச்சரியத்தைத் திறக்கவும்">
+        <img src="cat.png" alt="பூ கொடுக்க வந்திருக்கும் பூனை">
+      </button>
+    </section>
+
+    <!-- பூனையைத் தொட்டதும் muted birthday video play ஆகும் -->
+    <section class="scene" id="videoScene">
+      <video id="birthdayVideo" playsinline preload="auto" muted>
+        <source src="Happy Birthday Animation.mp4" type="video/mp4">
+      </video>
+    </section>
+
+    <!-- Video முடிந்த ஒரு விநாடிக்குப் பிறகு கடித அழைப்பு வரும் -->
+    <section class="scene" id="letterScene">
+      <div class="letter-invite">
+        <h1 class="invite-title">பூவே, உனக்காக<br>ஒரு சின்னக் கடிதம்</h1>
+
+        <button class="envelope-button" id="envelopeButton" aria-label="கடிதத்தைத் திறக்கவும்">
+          <span class="envelope-paper">உனக்காக ஒரு அன்பான கடிதம்…</span>
+          <span class="envelope"></span>
+          <span class="envelope-flap"></span>
+          <span class="seal"></span>
+        </button>
+
+        <button class="open-label" id="openLabel">கடிதத்தைத் திறக்க</button>
+        <p class="letter-message" id="letterMessage">
+          என் அன்பான பூவே,<br>இந்தக் கடிதம் உனக்காக…
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Video தொடங்கிய ஒரு விநாடிக்குப் பிறகு song கேட்கும்; loop ஆகும் -->
+  <audio id="birthdaySong" src="song.mp3" preload="auto" loop></audio>
+
+  <script>
+    const intro = document.getElementById("intro");
+    const videoScene = document.getElementById("videoScene");
+    const letterScene = document.getElementById("letterScene");
+    const catTap = document.getElementById("catTap");
+    const video = document.getElementById("birthdayVideo");
+    const song = document.getElementById("birthdaySong");
+    const envelopeButton = document.getElementById("envelopeButton");
+    const openLabel = document.getElementById("openLabel");
+    const letterMessage = document.getElementById("letterMessage");
+
+    let started = false;
+    let songUnmuteTimer;
+    let nextSceneTimer;
+
+    function showScene(scene) {
+      document.querySelectorAll(".scene").forEach(item => {
+        item.classList.remove("active");
+      });
+      scene.classList.add("active");
+    }
+
+    function makeFlower() {
+      const colors = ["#e6a5b3", "#f1bec8", "#d8899d", "#f5d4d9"];
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      const flower = document.createElement("span");
+
+      flower.className = "falling-flower";
+      flower.innerHTML = `
+        <svg viewBox="0 0 30 30" aria-hidden="true">
+          <g fill="${color}">
+            <ellipse cx="15" cy="7" rx="4.5" ry="7"/>
+            <ellipse cx="15" cy="7" rx="4.5" ry="7" transform="rotate(72 15 15)"/>
+            <ellipse cx="15" cy="7" rx="4.5" ry="7" transform="rotate(144 15 15)"/>
+            <ellipse cx="15" cy="7" rx="4.5" ry="7" transform="rotate(216 15 15)"/>
+            <ellipse cx="15" cy="7" rx="4.5" ry="7" transform="rotate(288 15 15)"/>
+          </g>
+          <circle cx="15" cy="15" r="3" fill="#d9b878"/>
+        </svg>`;
+
+      flower.style.left = Math.random() * 100 + "vw";
+      flower.style.animationDuration = 5 + Math.random() * 4 + "s";
+      document.body.appendChild(flower);
+      setTimeout(() => flower.remove(), 9500);
+    }
+
+    // தொடக்கத்திலிருந்து மெதுவாகப் பூக்கள் விழும்.
+    for (let i = 0; i < 12; i++) {
+      setTimeout(makeFlower, i * 180);
+    }
+    setInterval(makeFlower, 650);
+
+    catTap.addEventListener("click", () => {
+      if (started) return;
+      started = true;
+      catTap.classList.add("zooming");
+
+      // Tap நேரத்திலேயே muted audio தொடங்குகிறது.
+      // Video start ஆன ஒரு விநாடிக்குப் பிறகு song audible ஆகும்.
+      song.currentTime = 0;
+      song.volume = 0.72;
+      song.loop = true;
+      song.muted = true;
+
+      const songPlay = song.play();
+      if (songPlay) songPlay.catch(() => {});
+
+      setTimeout(() => {
+        showScene(videoScene);
+        video.currentTime = 0;
+        video.muted = true;
+        video.controls = false;
+
+        // Song-ஐ audible ஆக்கும் timer-ஐ video play செய்வதற்கு முன் அமைக்கிறோம்.
+        video.addEventListener("playing", startSongAfterOneSecond, { once: true });
+
+        const videoPlay = video.play();
+        if (videoPlay) {
+          videoPlay.catch(() => {
+            setTimeout(showLetterPage, 1200);
+          });
+        }
+      }, 570);
+    });
+
+    function startSongAfterOneSecond() {
+      clearTimeout(songUnmuteTimer);
+      songUnmuteTimer = setTimeout(() => {
+        song.currentTime = 0;
+        song.muted = false;
+      }, 1000);
+    }
+
+    function showLetterPage() {
+      clearTimeout(nextSceneTimer);
+      showScene(letterScene);
+    }
+
+    video.addEventListener("ended", () => {
+      clearTimeout(nextSceneTimer);
+      nextSceneTimer = setTimeout(showLetterPage, 1000);
+    });
+
+    function openLetter() {
+      envelopeButton.classList.add("open");
+      letterMessage.classList.add("show");
+      openLabel.textContent = "கடிதம் திறந்துவிட்டது";
+      openLabel.disabled = true;
+    }
+
+    envelopeButton.addEventListener("click", openLetter);
+    openLabel.addEventListener("click", openLetter);
+  </script>
+</body>
+</html>
