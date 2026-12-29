@@ -6,6 +6,11 @@
   <meta name="theme-color" content="#f7dce4">
   <title>பூவுக்காக</title>
 
+  <!-- விருப்பமான தமிழ் ஃபான்ட் -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wght@500;600;700&family=Noto+Serif+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
+
   <style>
     @font-face {
       font-family: "ATM 644";
@@ -23,20 +28,14 @@
       font-display: swap;
     }
 
-    @font-face {
-      font-family: "ATM 179";
-      src: url("upload/ATM 179_BoldItalic.ttf") format("truetype");
-      font-weight: 700;
-      font-style: italic;
-      font-display: swap;
-    }
-
     :root {
       --pink: #f7dce4;
       --rose: #ad5e75;
       --deep-rose: #713e50;
       --paper: #fffaf7;
       --gold: #d9b878;
+      --font-body: "Noto Serif Tamil", "ATM 644", sans-serif;
+      --font-bold: "Anek Tamil", "ATM 181", sans-serif;
     }
 
     * {
@@ -53,7 +52,7 @@
     body {
       overflow: hidden;
       background: var(--pink);
-      font-family: "ATM 644", "ATM 181", "ATM 179";
+      font-family: var(--font-body);
       -webkit-tap-highlight-color: transparent;
     }
 
@@ -73,7 +72,7 @@
       place-items: center;
     }
 
-    /* தொடக்கத்தில் pink background-ல் cat.png மட்டும் */
+    /* 1. Intro Cat */
     #intro {
       background: #f7dce4;
     }
@@ -106,14 +105,8 @@
     }
 
     @keyframes catFadeIn {
-      from {
-        opacity: 0;
-        transform: translate(-50%, -47%) scale(.96);
-      }
-      to {
-        opacity: 1;
-        transform: translate(-50%, -50%) scale(1);
-      }
+      from { opacity: 0; transform: translate(-50%, -47%) scale(.96); }
+      to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
     }
 
     @keyframes gentleGimbal {
@@ -128,21 +121,12 @@
     }
 
     @keyframes catZoom {
-      0% {
-        opacity: 1;
-        transform: translate(-50%, -50%) scale(1);
-      }
-      65% {
-        opacity: 1;
-        transform: translate(-50%, -50%) scale(2.1);
-      }
-      100% {
-        opacity: 0;
-        transform: translate(-50%, -50%) scale(3.7);
-      }
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+      65% { opacity: 1; transform: translate(-50%, -50%) scale(2.1); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(3.7); }
     }
 
-    /* முழுத் திரை video; video sound mute */
+    /* 2. Video Scene */
     #videoScene {
       background: #130f12;
     }
@@ -155,7 +139,7 @@
       background: #130f12;
     }
 
-    /* Video முடிந்ததும் வரும் கடிதப் பக்கம் */
+    /* 3. Envelope Invite Scene */
     #letterScene {
       padding: 24px;
       background:
@@ -175,16 +159,13 @@
     }
 
     @keyframes inviteIn {
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .invite-title {
       margin: 0 0 28px;
       color: var(--deep-rose);
-      font: 700 clamp(27px, 7vw, 39px)/1.7 "ATM 181", "ATM 644", "ATM 179";
+      font: 700 clamp(27px, 7vw, 39px)/1.65 var(--font-bold);
     }
 
     .envelope-button {
@@ -222,13 +203,13 @@
 
     .envelope::before {
       left: 0;
-      border-width: 0 0 145px 165px;
+      border-width: 0 0 145px min(38vw, 165px);
       border-color: transparent transparent #e8aebb transparent;
     }
 
     .envelope::after {
       right: 0;
-      border-width: 145px 0 0 165px;
+      border-width: 145px 0 0 min(38vw, 165px);
       border-color: transparent transparent transparent #e5a7b5;
     }
 
@@ -258,7 +239,7 @@
       border-radius: 5px;
       color: var(--deep-rose);
       background: var(--paper);
-      font: italic 700 17px/1.9 "ATM 179", "ATM 644", "ATM 181";
+      font: 700 16px/1.8 var(--font-bold);
       transition: transform .7s .12s ease;
     }
 
@@ -283,53 +264,298 @@
       display: grid;
       place-items: center;
       color: white;
-      font: 700 13px "ATM 181", "ATM 644", "ATM 179";
+      font: 700 13px var(--font-bold);
     }
 
-    .envelope-button.open .envelope-flap {
-      transform: rotateX(180deg);
-    }
+    .envelope-button.open .envelope-flap { transform: rotateX(180deg); }
+    .envelope-button.open .envelope-paper { transform: translateY(-72px); }
+    .envelope-button.open .seal { opacity: 0; transform: translate(-50%, 10px) scale(.7); }
 
-    .envelope-button.open .envelope-paper {
-      transform: translateY(-72px);
-    }
-
-    .envelope-button.open .seal {
-      opacity: 0;
-      transform: translate(-50%, 10px) scale(.7);
-    }
-
-    .open-label {
+    .open-label,
+    .poem-cta-btn {
       display: inline-block;
-      padding: 12px 23px;
+      padding: 12px 24px;
       border: 1px solid var(--rose);
       border-radius: 40px;
       color: white;
       background: var(--rose);
       box-shadow: 0 9px 24px rgba(141, 73, 82, .16);
-      font: 700 17px "ATM 181", "ATM 644", "ATM 179";
+      font: 700 15.5px var(--font-bold);
+      cursor: pointer;
       transition: transform .2s, background .2s;
     }
 
-    .envelope-button:hover + .open-label {
+    .envelope-button:hover + .open-label,
+    .open-label:hover,
+    .poem-cta-btn:hover {
       transform: translateY(-2px);
       background: var(--deep-rose);
     }
 
-    .letter-message {
+    .poem-cta-wrap {
       display: none;
-      max-width: 330px;
-      margin: 24px auto 0;
-      color: var(--deep-rose);
-      font: italic 700 18px/2 "ATM 179", "ATM 644", "ATM 181";
-      animation: inviteIn .6s ease both;
+      margin-top: 22px;
+      animation: inviteIn .5s ease both;
     }
 
-    .letter-message.show {
+    .poem-cta-wrap.show {
       display: block;
     }
 
-    /* மெதுவாக விழும் பூக்கள் */
+    .poem-cta-btn {
+      background: #fff5f8;
+      color: var(--deep-rose);
+      border: 2px solid var(--rose);
+    }
+
+    .poem-cta-btn:hover {
+      color: #fff;
+      background: var(--rose);
+    }
+
+    /* 4. Full-Page A4 Letter Overlay */
+    .a4-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: grid;
+      place-items: center;
+      padding: clamp(10px, 2.5vw, 24px);
+      background: rgba(52, 24, 35, .42);
+      backdrop-filter: blur(6px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .35s ease;
+    }
+
+    .a4-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .a4-sheet {
+      position: relative;
+      width: min(94vw, 794px);
+      height: min(94dvh, 1123px);
+      padding: clamp(22px, 4.2vw, 48px) clamp(20px, 4.8vw, 56px);
+      overflow-y: auto;
+      background: linear-gradient(180deg, #fffdfb 0%, #fff7f4 100%);
+      border: 2px solid #e7c2cc;
+      border-radius: 14px;
+      box-shadow:
+        0 26px 70px rgba(45, 18, 29, .32),
+        inset 0 0 0 8px rgba(247, 220, 228, .48);
+      color: var(--deep-rose);
+      transform: translateY(34px) scale(.94);
+      transition: transform .48s cubic-bezier(.18, .88, .28, 1);
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .a4-overlay.open .a4-sheet {
+      transform: translateY(0) scale(1);
+    }
+
+    .close-letter {
+      position: sticky;
+      top: 0;
+      float: right;
+      z-index: 3;
+      padding: 6px 14px;
+      border: 1px solid #dfb2be;
+      border-radius: 999px;
+      background: #fff4f7;
+      color: var(--deep-rose);
+      font: 700 13px var(--font-bold);
+      cursor: pointer;
+    }
+
+    .close-letter:hover {
+      background: var(--rose);
+      color: #fff;
+    }
+
+    .letter-hero-line {
+      display: inline-block;
+      margin: 4px 0 14px;
+      padding: 8px 18px;
+      border-left: 5px solid var(--rose);
+      border-radius: 0 14px 14px 0;
+      background: linear-gradient(90deg, #ffe3eb 0%, #fff2f6 100%);
+      color: #5b283b;
+      font: 700 clamp(21px, 3.2vw, 30px)/1.5 var(--font-bold);
+      box-shadow: 0 8px 20px rgba(173, 94, 117, .14);
+    }
+
+    .letter-subject {
+      margin: 0 0 16px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: #fdf0f3;
+      font-size: clamp(14px, 1.8vw, 16px);
+    }
+
+    .a4-sheet p {
+      margin: 0 0 14px;
+      font-size: clamp(14.5px, 1.85vw, 16.5px);
+      line-height: 1.9;
+      text-align: justify;
+    }
+
+    .letter-sign {
+      margin-top: 22px !important;
+      font-family: var(--font-bold);
+      font-weight: 700;
+      text-align: right !important;
+      color: var(--rose);
+    }
+
+    /* 5. Poems Page (Top Display Box + Mini Letter Boxes Grid) */
+    #poemScene {
+      padding: 18px;
+      overflow-y: auto;
+      background:
+        radial-gradient(ellipse at 50% 12%, rgba(255,255,255,.65), transparent 52%),
+        #f7dce4;
+    }
+
+    #poemScene.active {
+      display: block;
+    }
+
+    .poem-page {
+      width: min(94vw, 760px);
+      margin: 0 auto;
+      padding-bottom: 32px;
+    }
+
+    .poem-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .poem-heading {
+      margin: 0;
+      color: var(--deep-rose);
+      font: 700 clamp(20px, 4.5vw, 28px)/1.4 var(--font-bold);
+    }
+
+    .back-btn {
+      padding: 8px 15px;
+      border: 1px solid var(--rose);
+      border-radius: 999px;
+      background: #fff8fa;
+      color: var(--deep-rose);
+      font: 700 13.5px var(--font-bold);
+      cursor: pointer;
+    }
+
+    .back-btn:hover {
+      background: var(--rose);
+      color: #fff;
+    }
+
+    /* மேலே டிஸ்ப்ளே ஆகும் கவிதை பாக்ஸ் */
+    .poem-stage {
+      position: relative;
+      min-height: 205px;
+      padding: 24px;
+      margin-bottom: 20px;
+      background: linear-gradient(180deg, #fffdfb 0%, #fff4f7 100%);
+      border: 2px solid #e4bcc7;
+      border-radius: 18px;
+      box-shadow:
+        0 16px 34px rgba(113, 62, 80, .14),
+        inset 0 0 0 5px rgba(247, 220, 228, .55);
+      color: var(--deep-rose);
+      text-align: center;
+    }
+
+    .poem-stage-badge {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: #ffe3eb;
+      color: #6b3146;
+      font: 700 13px var(--font-bold);
+    }
+
+    .poem-stage-time {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--rose);
+      font-size: 12.5px;
+    }
+
+    .poem-stage-text {
+      margin: 0;
+      font-size: clamp(15.5px, 2.3vw, 18px);
+      line-height: 2.05;
+      white-space: pre-line;
+      animation: poemPop .35s ease;
+    }
+
+    @keyframes poemPop {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .mini-grid-label {
+      margin: 0 0 12px;
+      color: var(--deep-rose);
+      font: 700 15px var(--font-bold);
+      text-align: center;
+    }
+
+    /* குட்டி குட்டி Letter Boxes */
+    .mini-letters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+      gap: 12px;
+    }
+
+    .mini-letter-box {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 86px;
+      padding: 10px 8px;
+      border: 1.5px solid #dca8b6;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #fffaf8 0%, #f8dbe3 100%);
+      box-shadow: 0 8px 16px rgba(113, 62, 80, .12);
+      color: var(--deep-rose);
+      font: 700 13px var(--font-bold);
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+
+    .mini-letter-box::before {
+      content: "✉️";
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .mini-letter-box:hover {
+      transform: translateY(-3px) scale(1.03);
+      border-color: var(--rose);
+      box-shadow: 0 12px 22px rgba(113, 62, 80, .2);
+    }
+
+    .mini-letter-box.active {
+      border-color: #6b2b42;
+      background: linear-gradient(180deg, #ffe7ef 0%, #f3bfd0 100%);
+      box-shadow: 0 0 0 3px rgba(173, 94, 117, .28);
+      transform: translateY(-2px);
+    }
+
+    /* Falling flowers */
     .falling-flower {
       position: fixed;
       z-index: 20;
@@ -354,9 +580,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
+      *, *::before, *::after {
         animation-duration: .01ms !important;
         animation-iteration-count: 1 !important;
       }
@@ -366,62 +590,190 @@
 
 <body>
   <main>
-    <!-- முதல் காட்சி: pink திரை, cat.png மட்டும் -->
+    <!-- 1. Intro -->
     <section class="scene active" id="intro">
       <button class="cat-tap" id="catTap" aria-label="பூனைப் படத்தைத் தொட்டு ஆச்சரியத்தைத் திறக்கவும்">
         <img src="cat.png" alt="பூ கொடுக்க வந்திருக்கும் பூனை">
       </button>
     </section>
 
-    <!-- பூனையைத் தொட்டதும் muted birthday video play ஆகும் -->
+    <!-- 2. Video -->
     <section class="scene" id="videoScene">
       <video id="birthdayVideo" playsinline preload="auto" muted>
         <source src="Happy Birthday Animation.mp4" type="video/mp4">
       </video>
     </section>
 
-    <!-- Video முடிந்த ஒரு விநாடிக்குப் பிறகு கடித அழைப்பு வரும் -->
+    <!-- 3. Envelope -->
     <section class="scene" id="letterScene">
       <div class="letter-invite">
         <h1 class="invite-title">பூவே, உனக்காக<br>ஒரு சின்னக் கடிதம்</h1>
 
         <button class="envelope-button" id="envelopeButton" aria-label="கடிதத்தைத் திறக்கவும்">
-          <span class="envelope-paper">உனக்காக ஒரு அன்பான கடிதம்…</span>
+          <span class="envelope-paper">அன்புள்ள பூவாகிய பூர்ணாவுக்கு…</span>
           <span class="envelope"></span>
           <span class="envelope-flap"></span>
           <span class="seal"></span>
         </button>
 
         <button class="open-label" id="openLabel">கடிதத்தைத் திறக்க</button>
-        <p class="letter-message" id="letterMessage">
-          என் அன்பான பூவே,<br>இந்தக் கடிதம் உனக்காக…
-        </p>
+
+        <div class="poem-cta-wrap" id="poemCtaWrap">
+          <button class="poem-cta-btn" id="openPoemsBtn" type="button">
+            🌸 கவிதைகள் வேண்டுமென்றால் தொடுங்கள்
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Poems Page -->
+    <section class="scene" id="poemScene">
+      <div class="poem-page">
+        <div class="poem-topbar">
+          <h2 class="poem-heading">பூவுக்கான கவிதைகள்</h2>
+          <button class="back-btn" id="backToLetterBtn" type="button">← கடிதப் பக்கம்</button>
+        </div>
+
+        <!-- மேலே டிஸ்ப்ளே ஆகும் கவிதை பாக்ஸ் -->
+        <div class="poem-stage" id="poemStage" aria-live="polite">
+          <span class="poem-stage-badge" id="poemBadge">கவிதை 01</span>
+          <span class="poem-stage-time" id="poemTime"></span>
+          <p class="poem-stage-text" id="poemText"></p>
+        </div>
+
+        <p class="mini-grid-label">கீழே உள்ள குட்டி கடிதப் பெட்டிகளைத் தொட்டுப் படியுங்கள்</p>
+
+        <!-- குட்டி குட்டி Letter Boxes -->
+        <div class="mini-letters-grid" id="miniLettersGrid"></div>
       </div>
     </section>
   </main>
 
-  <!-- Video தொடங்கிய ஒரு விநாடிக்குப் பிறகு song கேட்கும்; loop ஆகும் -->
+  <!-- 4. Full-Page A4 Letter Overlay -->
+  <div class="a4-overlay" id="a4Overlay" role="dialog" aria-modal="true" aria-label="பூர்ணாவுக்கான கடிதம்">
+    <article class="a4-sheet">
+      <button class="close-letter" id="closeLetter" type="button">மூடு ✕</button>
+
+      <div class="letter-hero-line">🌸 அன்புள்ள பூவாகிய பூர்ணாவுக்கு,</div>
+
+      <p class="letter-subject">
+        <strong>பொருள்:</strong> எனக்கு முன் பிறந்து எனக்காகக் காத்திருப்பதற்கு நன்றி கூறும் கடிதம்.
+      </p>
+
+      <p>
+        “என்னை எதற்கு உனக்குப் பிடித்திருக்கிறது?” என்று நீ அடிக்கடி கேட்பாய். இந்த முறை ஏமாற்றாமல், முழுசாக என் மனதில் இருக்கிறதை அப்படியே கூறுகிறேன். இந்த உலகத்திலே எனக்கு மிகவும் பிடித்த நபர், ஒரு நபர் என்றால் அது நீதான்.
+      </p>
+      <p>
+        நீ என்ன செய்தாலும் எனக்கு மிகவும் பிடிச்சிருக்கு. உன்கிட்ட எல்லா உணர்வையும் கடத்த முடியும்ன்ற நம்பிக்கை எனக்கு இருக்கு; என்னால கடத்தவும் முடிகிறது. ஆனா உன்னைப் பார்த்தாலே ஒருவித இதயம் துடிக்கிறது. அதே நேரத்துல ஒரு சின்ன மரியாதை கலந்த பயமும் இருக்கு. உன்னைப் பார்த்தாலும் பிடிக்குது, பேசினாலும் பிடிக்குது, சும்மா உன் கூட இருந்தாலும் பிடிக்குது. சுருக்கமா சொன்னா, உன்னை எனக்கு பிடிக்குது. “நீதான் எனக்கானவள்” என்று என் மனசு உன் முன்னாடியே சொல்லிக்கிட்டே இருக்கு—சொல்லிக்கிட்டே இருந்தது, இருக்குது, இருந்துட்டே இருக்கும்; என்றைக்கும் இருக்கும்.
+      </p>
+      <p>
+        உன் கூட இருக்கும் ஒவ்வொரு நொடியும் நீ அழகாக்கி விடுகிறாய். சின்ன சின்ன விஷயங்கள் இருந்தாலும், அதில் நீ இருக்கிற ஒரே காரணத்துக்காக அது எனக்கு ஸ்பெஷலாக மாறுகிறது. நான் பிறந்ததற்கு முன்னாடியே இந்த உலகத்திற்கு வந்து, எனக்காக 146 நாட்கள் தனியாகக் காத்திருந்ததற்கு எத்தனை நன்றி சொன்னாலும், எத்தனை முறை நன்றி சொன்னாலும் பத்தாது.
+      </p>
+      <p>
+        ஒரு நாள் உன் தோளில் நான் சாய்ந்தேன்; என் மீது நீ கைகள் போட்டாய். அந்த நொடிதான் எனக்குப் புரிந்தது, இதுதான் எனக்கான இடம் என்று. தாயின் கருவரைக்கு அடுத்து நான் உணர்ந்த மிகப் பாதுகாப்பான இடம் அதுதான். கடவுள் எனக்காகக் கொடுத்த அந்த இடம். உன்னைத் தொடுவது, உன்னை அணைத்துக் கொள்வது ஒரு அழகான நிம்மதியை கொடுக்கிறது. நீ சிரிக்கிறது, கோபப்படுவது, என் மேல் காட்டுகிற அன்பு—உன் ஒவ்வொரு விஷயமும் எனக்கு ரொம்பப் பிடிக்கும். காரணம் தேடிப் போனா லிஸ்ட் பெருசாகிட்டே போகலாம். ஆனா உண்மையான காரணம் என்னன்னா, நீ நீயா இருக்குறதுதான் எனக்கு ரொம்பப் பிடிக்கும்.
+      </p>
+      <p>
+        இதைக் காகிதத்தில் எழுதி கொடுத்தால் காலத்தைத் தாண்டி அழிந்துவிடும். ஆனால் இது என்றைக்கும் அழியாத ஒரு விதையாக, நம் நினைவுக்குள் எப்போதும் உயிர்ப்போடு இருக்கும். இது வெறும் வார்த்தைகள் அல்ல; காலம் தாண்டி என்றைக்கும் இருக்கும் பொக்கிஷம். 50 வருஷம் கழித்தும் இது அப்படியே இருக்கும். எத்தனை காலம் உருண்டோடினாலும், ஒரு ஒரு நாளும் உன் வாசமும் அன்பும் கொஞ்சமும் குறையாது. நீ எப்ப வேணும்னாலும் இங்க வந்து பார்க்கலாம்; எப்பவுமே அழியாமல் இந்தக் கடிதம் உனக்காக இங்கேயே இருக்கும். அதுமட்டுமில்ல, எதிர்காலத்தில் நம்ம பசங்க வளர்ந்து வந்து, “எங்க அம்மாவை நீ காதலிக்கிறாயா?” அப்படின்னு கேட்டால், நான் அவங்களுக்குக் காட்டுவேன்—“பாரு, நான் உங்க அம்மாவை எவ்வளவு காதலித்தேன்! இந்த உலகத்துல எவனும் இப்படி காதலிக்கல” அந்த அளவுக்குன்னு சொல்லுவேன்.
+      </p>
+      <p class="letter-sign">இப்படிக்கு,<br>உன்னை எப்பவும் நேசிக்கும் நான்.</p>
+    </article>
+  </div>
+
   <audio id="birthdaySong" src="song.mp3" preload="auto" loop></audio>
 
   <script>
-    const intro = document.getElementById("intro");
+    const poems = [
+      {
+        badge: "கவிதை 01",
+        time: "11:33 am",
+        text: "அவள் ஊட்டியதை ருசிபார்த்த வயிறு, அவள் ஊட்டினால்தான் எடுத்துக்கொள்வேன் என அடம்பிடிக்கிறது."
+      },
+      {
+        badge: "கவிதை 02",
+        time: "11:33 am",
+        text: "அவள் என்னிடம் கேட்டாள் \"என்னிடம் பேசுவது சலித்து விட்டதா?\" என்று, கடவுள் நம்பிக்கை அற்ற நான் கடவுளிடம் வேண்டினேன் \"உடலில் இருந்து உயிர் பிரிந்த பிறகும் அவரிடம் பேச அனுமதிப்பாயா!\" என்று!"
+      },
+      {
+        badge: "கவிதை 03",
+        time: "11:40 am",
+        text: "தூங்கி எழுந்த பிறகு கசங்கிய உன் போர்வையை மட்டும் உதறி மடித்துச் சீராக்குகிறாயே; நான் தூங்கி எழுந்த பின், கனவில் நீ கசக்கிய என் இதயத்தை அப்படியே விட்டுவிடுவது நியாயமா!"
+      },
+      {
+        badge: "கவிதை 04",
+        time: "11:42 am",
+        text: "உலகத்துல எத்தனையோ பூக்கள் இருக்கு... ஆனா உன்னோட ஒரு சின்ன சிரிப்பைப் பார்த்தா, ஒட்டுமொத்த பூந்தோட்டமே என் மனசுல இருக்கு."
+      },
+      {
+        badge: "கவிதை 05",
+        time: "11:45 am",
+        text: "உன் ஒட்ட வாய் பேச்சு இருக்கே பேச்சு, அந்தப் பேச்சுதான் நான் வாழ்றதுக்குத் தேவையான உயிர்மூச்சு. ❤️"
+      },
+      {
+        badge: "கவிதை 06",
+        time: "11:50 am",
+        text: "நான் உன் சிரிப்பை காதலிக்கிறேன்\nஉன் குரலை காதலிக்கிறேன் உன் கண்களை காதலிக்கிற அடடே முக்கியமானது இதுவரை சொல்லவே மறந்து விட்டேன் நான் உன்னை காதலிக்கிறேன்"
+      },
+      {
+        badge: "கவிதை 07",
+        time: "11:51 am",
+        text: "ஒரே நாளில் நான் கேட்கும் அனைத்து பாடல் சொந்தக்காரி ஆகிவிட்டாய்"
+      },
+      {
+        badge: "கவிதை 08",
+        time: "11:52 am",
+        text: "இன்றிலிருந்து தான் உன்னை காதலிக்கிறேன். எப்போது வேண்டுமென்றாலும் படி உன் எல்லா கேள்விகளுக்கும் விடை கிடைக்கும்"
+      },
+      {
+        badge: "கவிதை 09",
+        time: "11:54 am",
+        text: "உனக்காக எழுதிய கவிதைகள் கையால் எழுதப்பட்டதல்ல இதயத்தால் எழுதப்பட்டது."
+      },
+      {
+        badge: "கவிதை 10",
+        time: "12:02 pm",
+        text: "நீ பூ தானா என்ற சந்தேகம் வருகிறது, ஏன் தெரியுமா?\nநீ தான் சூரியன் வருவதற்கு முன்பே மலர்ந்து விடுகிறாயே!\nநீ சூரியனுக்காகக் காத்திருக்காதே...\nஇந்தத் தேனீ(நான்) உன் தேனுக்காக (வெற்றிக்காக) இரவும் பகலும் காத்திருக்கிறது! 😘"
+      },
+      {
+        badge: "கவிதை 11",
+        time: "12:08 pm",
+        text: "உன்னை நேரில் சந்தித்தாலே போதும்\n\nஉன் உதடு எனக்கு இதய வடிவ தூது\nஉன் புன்னகையை எனக்கு காதல் வரி\nஉன் மௌனமே எனக்கு கவிதை"
+      },
+      {
+        badge: "கவிதை 12",
+        time: "12:13 pm",
+        text: "சிரித்த மாதிரியே தூக்கத்தில் இருந்து எழுவதற்கு நீயே காரணம்"
+      },
+      {
+        badge: "கவிதை 13",
+        time: "12:17 pm",
+        text: "நான் உன்னை பற்றி எப்போதெல்லாம் நேசிப்பேன் தெரியுமா காலையில் மதியத்தில் மாலையில் இரவில் தூங்கையில் கனவில் என் உன்னை பற்றி யோசிக்கும் போது கூட உன்னை பற்றி தான் யோசிப்பேன்."
+      }
+    ];
+
     const videoScene = document.getElementById("videoScene");
     const letterScene = document.getElementById("letterScene");
+    const poemScene = document.getElementById("poemScene");
     const catTap = document.getElementById("catTap");
     const video = document.getElementById("birthdayVideo");
     const song = document.getElementById("birthdaySong");
     const envelopeButton = document.getElementById("envelopeButton");
     const openLabel = document.getElementById("openLabel");
-    const letterMessage = document.getElementById("letterMessage");
+    const a4Overlay = document.getElementById("a4Overlay");
+    const closeLetter = document.getElementById("closeLetter");
+    const poemCtaWrap = document.getElementById("poemCtaWrap");
+    const openPoemsBtn = document.getElementById("openPoemsBtn");
+    const backToLetterBtn = document.getElementById("backToLetterBtn");
+    const miniLettersGrid = document.getElementById("miniLettersGrid");
+    const poemBadge = document.getElementById("poemBadge");
+    const poemTime = document.getElementById("poemTime");
+    const poemText = document.getElementById("poemText");
 
     let started = false;
     let songUnmuteTimer;
     let nextSceneTimer;
 
     function showScene(scene) {
-      document.querySelectorAll(".scene").forEach(item => {
-        item.classList.remove("active");
-      });
+      document.querySelectorAll(".scene").forEach(item => item.classList.remove("active"));
       scene.classList.add("active");
     }
 
@@ -429,7 +781,6 @@
       const colors = ["#e6a5b3", "#f1bec8", "#d8899d", "#f5d4d9"];
       const color = colors[Math.floor(Math.random() * colors.length)];
       const flower = document.createElement("span");
-
       flower.className = "falling-flower";
       flower.innerHTML = `
         <svg viewBox="0 0 30 30" aria-hidden="true">
@@ -442,17 +793,13 @@
           </g>
           <circle cx="15" cy="15" r="3" fill="#d9b878"/>
         </svg>`;
-
       flower.style.left = Math.random() * 100 + "vw";
       flower.style.animationDuration = 5 + Math.random() * 4 + "s";
       document.body.appendChild(flower);
       setTimeout(() => flower.remove(), 9500);
     }
 
-    // தொடக்கத்திலிருந்து மெதுவாகப் பூக்கள் விழும்.
-    for (let i = 0; i < 12; i++) {
-      setTimeout(makeFlower, i * 180);
-    }
+    for (let i = 0; i < 12; i++) setTimeout(makeFlower, i * 180);
     setInterval(makeFlower, 650);
 
     catTap.addEventListener("click", () => {
@@ -460,13 +807,10 @@
       started = true;
       catTap.classList.add("zooming");
 
-      // Tap நேரத்திலேயே muted audio தொடங்குகிறது.
-      // Video start ஆன ஒரு விநாடிக்குப் பிறகு song audible ஆகும்.
       song.currentTime = 0;
       song.volume = 0.72;
       song.loop = true;
       song.muted = true;
-
       const songPlay = song.play();
       if (songPlay) songPlay.catch(() => {});
 
@@ -475,15 +819,11 @@
         video.currentTime = 0;
         video.muted = true;
         video.controls = false;
-
-        // Song-ஐ audible ஆக்கும் timer-ஐ video play செய்வதற்கு முன் அமைக்கிறோம்.
         video.addEventListener("playing", startSongAfterOneSecond, { once: true });
 
         const videoPlay = video.play();
         if (videoPlay) {
-          videoPlay.catch(() => {
-            setTimeout(showLetterPage, 1200);
-          });
+          videoPlay.catch(() => setTimeout(showLetterPage, 1200));
         }
       }, 570);
     });
@@ -493,6 +833,10 @@
       songUnmuteTimer = setTimeout(() => {
         song.currentTime = 0;
         song.muted = false;
+        if (song.paused) {
+          const retry = song.play();
+          if (retry) retry.catch(() => {});
+        }
       }, 1000);
     }
 
@@ -508,13 +852,64 @@
 
     function openLetter() {
       envelopeButton.classList.add("open");
-      letterMessage.classList.add("show");
       openLabel.textContent = "கடிதம் திறந்துவிட்டது";
-      openLabel.disabled = true;
+      song.volume = 0.35;
+      setTimeout(() => {
+        a4Overlay.classList.add("open");
+      }, 280);
     }
+
+    function hideLetter() {
+      a4Overlay.classList.remove("open");
+      poemCtaWrap.classList.add("show");
+    }
+
+    function selectPoem(index) {
+      const item = poems[index];
+      if (!item) return;
+
+      poemBadge.textContent = item.badge;
+      poemTime.textContent = item.time ? `29/12/2026 • ${item.time}` : "";
+
+      poemText.style.animation = "none";
+      poemText.offsetHeight;
+      poemText.style.animation = "";
+      poemText.textContent = item.text;
+
+      document.querySelectorAll(".mini-letter-box").forEach((btn, i) => {
+        btn.classList.toggle("active", i === index);
+      });
+    }
+
+    function renderMiniLetters() {
+      miniLettersGrid.innerHTML = "";
+      poems.forEach((poem, index) => {
+        const box = document.createElement("button");
+        box.type = "button";
+        box.className = "mini-letter-box";
+        box.innerHTML = `<span>${poem.badge}</span>`;
+        box.addEventListener("click", () => selectPoem(index));
+        miniLettersGrid.appendChild(box);
+      });
+      selectPoem(0);
+    }
+
+    renderMiniLetters();
 
     envelopeButton.addEventListener("click", openLetter);
     openLabel.addEventListener("click", openLetter);
+    closeLetter.addEventListener("click", hideLetter);
+    a4Overlay.addEventListener("click", (e) => {
+      if (e.target === a4Overlay) hideLetter();
+    });
+
+    openPoemsBtn.addEventListener("click", () => {
+      showScene(poemScene);
+    });
+
+    backToLetterBtn.addEventListener("click", () => {
+      showScene(letterScene);
+    });
   </script>
 </body>
 </html>
